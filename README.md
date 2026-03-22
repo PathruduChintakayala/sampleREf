@@ -1,5 +1,7 @@
 ### Documentation is included in the Documentation folder ###
 
+- [REFramework detailed process flowchart](Documentation/REFramework-Detailed-Flowchart.md)
+
 
 ### REFrameWork Template ###
 **Robotic Enterprise Framework**
