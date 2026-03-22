@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="3700" viewBox="0 0 1820 3700" role="img" aria-labelledby="title desc">
+  <title id="title">REFramework - Complete Detailed Process Flowchart</title>
+  <desc id="desc">Detailed UiPath REFramework standard process flowchart showing initialization, get transaction data, process transaction, success handling, business exceptions, system exceptions, retry logic, and end process terminal paths.</desc>
+  <defs>
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#FFFFFF" />
+      <circle cx="14" cy="14" r="1.25" fill="#F1F5F9" />
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.18" />
+    </filter>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E293B" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16A34A" />
+    </marker>
+    <marker id="arrow-darkgreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#15803D" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#92400E" />
+    </marker>
+    <marker id="arrow-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280" />
+    </marker>
+    <style><![CDATA[
+      .title-text { font-family: Arial, Helvetica, sans-serif; font-size: 30px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.2px; }
+      .zone-label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; fill: #64748B; letter-spacing: 1.6px; text-anchor: middle; }
+      .section { stroke-width: 2.2; stroke-dasharray: 10 8; rx: 18; ry: 18; }
+      .section-title { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+      .path-label { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+      .box-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 600; fill: #0F172A; text-anchor: middle; }
+      .box-text.small { font-size: 11px; }
+      .box-text.tiny { font-size: 10.5px; }
+      .band-text { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; }
+      .decision-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; fill: #78350F; text-anchor: middle; }
+      .decision-text.small { font-size: 11px; }
+      .oval-text { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; letter-spacing: 0.5px; }
+      .connector { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .connector.bold { stroke-width: 3.2; }
+      .connector.dashed { stroke-dasharray: 5 3; }
+      .connector.init-return { stroke-dasharray: 10 6; stroke-width: 2.5; }
+      .branch-label { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; fill: #92400E; }
+      .arrival-label { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-weight: 700; fill: #475569; }
+      .note-box { fill: #FFFFFF; stroke-width: 1.4; }
+      .note-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .legend-title { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; letter-spacing: 0.8px; }
+      .legend-label { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+    ]]></style>
+  </defs>
+
+  <rect width="1820" height="3700" fill="url(#dot-grid)" />
+
+  <rect x="55" y="28" width="1710" height="76" rx="16" fill="#0F172A" filter="url(#shadow)" />
+  <text x="910" y="76" class="title-text" text-anchor="middle">REFramework - Complete Detailed Process Flowchart</text>
+
+  <text x="185" y="129" class="zone-label">LEFT RAIL</text>
+  <text x="730" y="129" class="zone-label">MAIN COLUMN</text>
+  <text x="1120" y="129" class="zone-label">SE EXCEPTION SECTION</text>
+  <text x="1560" y="129" class="zone-label">END PROCESS COLUMN</text>
+
+  <rect x="170" y="150" width="920" height="890" rx="18" fill="#DBEAFE" fill-opacity="0.22" stroke="#2563EB" class="section" />
+  <rect x="190" y="164" width="252" height="28" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-opacity="0.25" />
+  <text x="316" y="183" class="section-title" fill="#1D4ED8" text-anchor="middle">INITIALIZATION STATE</text>
+
+  <rect x="485" y="980" width="520" height="760" rx="18" fill="#DCFCE7" fill-opacity="0.25" stroke="#16A34A" class="section" />
+  <rect x="505" y="994" width="298" height="28" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-opacity="0.25" />
+  <text x="654" y="1013" class="section-title" fill="#15803D" text-anchor="middle">GET TRANSACTION DATA STATE</text>
+
+  <rect x="485" y="1745" width="520" height="610" rx="18" fill="#FEE2E2" fill-opacity="0.22" stroke="#DC2626" class="section" />
+  <rect x="505" y="1759" width="278" height="28" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-opacity="0.25" />
+  <text x="644" y="1778" class="section-title" fill="#B91C1C" text-anchor="middle">PROCESS TRANSACTION STATE</text>
+
+  <rect x="925" y="2145" width="470" height="1140" rx="18" fill="#FEE2E2" fill-opacity="0.18" stroke="#DC2626" class="section" />
+  <rect x="945" y="2159" width="320" height="28" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-opacity="0.25" />
+  <text x="1105" y="2178" class="section-title" fill="#B91C1C" text-anchor="middle">SYSTEM EXCEPTION + RETRY DETAIL</text>
+
+  <rect x="1450" y="150" width="315" height="2235" rx="18" fill="#F8FAFC" fill-opacity="0.88" stroke="#94A3B8" class="section" />
+  <rect x="1474" y="164" width="224" height="28" rx="14" fill="#E2E8F0" stroke="#94A3B8" stroke-opacity="0.35" />
+  <text x="1586" y="183" class="section-title" fill="#64748B" text-anchor="middle">END PROCESS COLUMN</text>
+
+  <g id="connectors">
+    <path d="M 730 232 V 278" class="connector" stroke="#1E293B" marker-end="url(#arrow-navy)" />
+    <path d="M 730 388 V 435" class="connector" stroke="#2563EB" marker-end="url(#arrow-blue)" />
+
+    <path d="M 595 510 H 535" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 730 585 V 650" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 375 570 V 725 H 585" class="connector" stroke="#2563EB" marker-end="url(#arrow-blue)" />
+    <path d="M 375 570 V 620 H 1560" class="connector dashed" stroke="#2563EB" marker-end="url(#arrow-blue)" />
+
+    <path d="M 875 725 H 1560" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 730 800 V 850" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 930 905 H 1560" class="connector dashed" stroke="#2563EB" marker-end="url(#arrow-blue)" />
+    <path d="M 730 960 V 1045" class="connector" stroke="#2563EB" marker-end="url(#arrow-blue)" />
+
+    <path d="M 875 1120 H 1560" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 730 1195 V 1245" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 930 1304 H 1560" class="connector dashed" stroke="#16A34A" marker-end="url(#arrow-green)" />
+    <path d="M 730 1363 V 1440" class="connector" stroke="#16A34A" marker-end="url(#arrow-green)" />
+
+    <path d="M 875 1515 H 1560" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 730 1590 V 1640" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 730 1742 V 1790" class="connector" stroke="#16A34A" marker-end="url(#arrow-green)" />
+    <path d="M 730 1890 V 1935" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+    <path d="M 730 2045 V 2125" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+
+    <path d="M 610 2200 H 535" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 850 2200 H 990" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 390 2257 V 2318" class="connector" stroke="#15803D" marker-end="url(#arrow-darkgreen)" />
+    <path d="M 390 2426 H 185 V 1120 H 585" class="connector bold" stroke="#15803D" marker-end="url(#arrow-darkgreen)" />
+
+    <path d="M 1230 2200 H 1215" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1325 2264 V 2318" class="connector" stroke="#B45309" marker-end="url(#arrow-amber)" />
+    <path d="M 1435 2426 V 1120 H 875" class="connector bold" stroke="#B45309" marker-end="url(#arrow-amber)" />
+
+    <path d="M 1110 2275 V 2375" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1110 2475 V 2505" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+    <path d="M 1235 2578 H 1245" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1110 2651 V 2695" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1345 2642 V 2695 H 1110 V 2715" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+    <path d="M 1110 2695 V 2715" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+    <path d="M 1110 2811 V 2838" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+
+    <path d="M 985 2915 H 925" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1110 2992 V 3025" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 985 3102 H 925" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1235 3102 H 1260" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+
+    <path d="M 805 2970 V 3205 H 1110 V 3245" class="connector" stroke="#6B7280" marker-end="url(#arrow-grey)" />
+    <path d="M 800 3160 V 3205 H 1110 V 3245" class="connector" stroke="#6B7280" marker-end="url(#arrow-grey)" />
+    <path d="M 1385 3160 V 3205 H 1110 V 3245" class="connector" stroke="#D97706" marker-end="url(#arrow-yellow)" />
+
+    <path d="M 1110 3345 V 3410 H 88 V 333 H 530" class="connector init-return" stroke="#2563EB" marker-end="url(#arrow-blue)" />
+
+    <path d="M 1560 620 V 1648" class="connector dashed" stroke="#94A3B8" marker-end="url(#arrow-grey)" />
+    <path d="M 1560 1704 V 1765" class="connector" stroke="#6B7280" marker-end="url(#arrow-grey)" />
+    <path d="M 1560 1865 V 1940" class="connector" stroke="#6B7280" marker-end="url(#arrow-grey)" />
+    <path d="M 1685 2015 H 1700" class="connector" stroke="#92400E" marker-end="url(#arrow-orange)" />
+    <path d="M 1560 2090 V 2205" class="connector" stroke="#6B7280" marker-end="url(#arrow-grey)" />
+    <path d="M 1762.5 2070 V 2165 H 1560 V 2205" class="connector" stroke="#DC2626" marker-end="url(#arrow-red)" />
+  </g>
+
+  <g id="nodes">
+    <g>
+      <rect x="630" y="174" width="200" height="58" rx="29" fill="#1E293B" filter="url(#shadow)" />
+      <text x="730" y="210" class="oval-text">START</text>
+    </g>
+
+    <g>
+      <rect x="530" y="278" width="400" height="110" rx="9" fill="#C8DCFF" stroke="#2563EB" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="530" y="278" width="400" height="26" rx="9" fill="#2563EB" fill-opacity="0.16" />
+      <text x="549" y="296" class="band-text" fill="#1D4ED8">INITIALIZATION</text>
+      <text x="730" y="337" class="box-text">
+        <tspan x="730" dy="0">INIT - Read Config &amp; Assets /</tspan>
+        <tspan x="730" dy="17">Set SystemException = Nothing</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="730,435 875,510 730,585 585,510" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="730" y="505" class="decision-text">
+        <tspan x="730" dy="0">Config is Nothing?</tspan>
+        <tspan x="730" dy="16">(First Run?)</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="215" y="445" width="320" height="125" rx="9" fill="#C8DCFF" stroke="#2563EB" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="215" y="445" width="320" height="26" rx="9" fill="#2563EB" fill-opacity="0.16" />
+      <text x="234" y="463" class="band-text" fill="#1D4ED8">FIRST RUN ONLY</text>
+      <text x="375" y="496" class="box-text small">
+        <tspan x="375" dy="0">InitAllSettings.xaml,</tspan>
+        <tspan x="375" dy="15">KillAllProcesses,</tspan>
+        <tspan x="375" dy="15">Override queue/folder args</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="730,650 875,725 730,800 585,725" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="730" y="716" class="decision-text small">
+        <tspan x="730" dy="0">MaxConsecutiveSystemExceptions</tspan>
+        <tspan x="730" dy="15">limit exceeded?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="530" y="850" width="400" height="110" rx="9" fill="#C8DCFF" stroke="#2563EB" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="530" y="850" width="400" height="26" rx="9" fill="#2563EB" fill-opacity="0.16" />
+      <text x="549" y="868" class="band-text" fill="#1D4ED8">INITIALIZATION</text>
+      <text x="730" y="906" class="box-text">
+        <tspan x="730" dy="0">InitAllApplications.xaml</tspan>
+        <tspan x="730" dy="17">(Open apps, login sessions)</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="730,1045 875,1120 730,1195 585,1120" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="730" y="1115" class="decision-text">
+        <tspan x="730" dy="0">Stop requested from</tspan>
+        <tspan x="730" dy="16">Orchestrator?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="530" y="1245" width="400" height="118" rx="9" fill="#C8F5DC" stroke="#16A34A" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="530" y="1245" width="400" height="26" rx="9" fill="#16A34A" fill-opacity="0.16" />
+      <text x="549" y="1263" class="band-text" fill="#15803D">GET DATA</text>
+      <text x="730" y="1300" class="box-text">
+        <tspan x="730" dy="0">GetTransactionData.xaml / RetryScope:</tspan>
+        <tspan x="730" dy="17">RetryNumberGetTransactionItem</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="730,1440 875,1515 730,1590 585,1515" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="730" y="1511" class="decision-text">
+        <tspan x="730" dy="0">TransactionItem</tspan>
+        <tspan x="730" dy="16">returned?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="530" y="1640" width="400" height="102" rx="9" fill="#C8F5DC" stroke="#16A34A" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="530" y="1640" width="400" height="26" rx="9" fill="#16A34A" fill-opacity="0.16" />
+      <text x="549" y="1658" class="band-text" fill="#15803D">LOG CONTEXT</text>
+      <text x="730" y="1694" class="box-text">
+        <tspan x="730" dy="0">Set TransactionID / Field1 / Field2</tspan>
+        <tspan x="730" dy="17">for logging context</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="530" y="1790" width="400" height="100" rx="9" fill="#FFD5D5" stroke="#DC2626" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="530" y="1790" width="400" height="26" rx="9" fill="#DC2626" fill-opacity="0.14" />
+      <text x="549" y="1808" class="band-text" fill="#B91C1C">PROCESS PREP</text>
+      <text x="730" y="1852" class="box-text">Set BusinessException = Nothing</text>
+    </g>
+
+    <g>
+      <rect x="530" y="1935" width="400" height="110" rx="9" fill="#FFD5D5" stroke="#DC2626" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="530" y="1935" width="400" height="26" rx="9" fill="#DC2626" fill-opacity="0.14" />
+      <text x="549" y="1953" class="band-text" fill="#B91C1C">PROCESS</text>
+      <text x="730" y="1991" class="box-text">
+        <tspan x="730" dy="0">Process.xaml</tspan>
+        <tspan x="730" dy="17">(Custom Business Logic)</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="730,2125 850,2200 730,2275 610,2200" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="730" y="2205" class="decision-text">Exception?</text>
+    </g>
+
+    <g>
+      <rect x="245" y="2142" width="290" height="115" rx="9" fill="#BBFAD4" stroke="#15803D" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="245" y="2142" width="290" height="26" rx="9" fill="#15803D" fill-opacity="0.16" />
+      <text x="264" y="2160" class="band-text" fill="#166534">SUCCESS</text>
+      <text x="390" y="2191" class="box-text small">
+        <tspan x="390" dy="0">SetTransactionStatus.xaml /</tspan>
+        <tspan x="390" dy="15">Status = Successful</tspan>
+        <tspan x="390" dy="15">(if QueueItem: RetryScope wrap)</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="245" y="2318" width="290" height="108" rx="9" fill="#BBFAD4" stroke="#15803D" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="245" y="2318" width="290" height="26" rx="9" fill="#15803D" fill-opacity="0.16" />
+      <text x="264" y="2336" class="band-text" fill="#166534">SUCCESS</text>
+      <text x="390" y="2364" class="box-text small">
+        <tspan x="390" dy="0">TransactionNumber += 1 /</tspan>
+        <tspan x="390" dy="15">RetryNumber = 0 /</tspan>
+        <tspan x="390" dy="15">ConsecutiveSystemExceptions = 0</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="1110,2125 1230,2200 1110,2275 990,2200" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="1110" y="2195" class="decision-text">
+        <tspan x="1110" dy="0">BusinessRuleException?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1215" y="2142" width="220" height="122" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="1215" y="2142" width="220" height="26" rx="9" fill="#B45309" fill-opacity="0.16" />
+      <text x="1234" y="2160" class="band-text" fill="#92400E">BUSINESS EXC</text>
+      <text x="1325" y="2188" class="box-text tiny">
+        <tspan x="1325" dy="0">SetTransactionStatus.xaml /</tspan>
+        <tspan x="1325" dy="14">Status = Failed /</tspan>
+        <tspan x="1325" dy="14">ErrorType = Business /</tspan>
+        <tspan x="1325" dy="14">Reason = BRE.Message</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1215" y="2318" width="220" height="108" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="1215" y="2318" width="220" height="26" rx="9" fill="#B45309" fill-opacity="0.16" />
+      <text x="1234" y="2336" class="band-text" fill="#92400E">BUSINESS EXC</text>
+      <text x="1325" y="2364" class="box-text small">
+        <tspan x="1325" dy="0">TransactionNumber += 1 /</tspan>
+        <tspan x="1325" dy="15">RetryNumber = 0 /</tspan>
+        <tspan x="1325" dy="15">ConsecutiveSystemExceptions = 0</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="950" y="2375" width="320" height="100" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="950" y="2375" width="320" height="26" rx="9" fill="#DC2626" fill-opacity="0.14" />
+      <text x="969" y="2393" class="band-text" fill="#B91C1C">SYSTEM EXC</text>
+      <text x="1110" y="2435" class="box-text">
+        <tspan x="1110" dy="0">TakeScreenshot.xaml /</tspan>
+        <tspan x="1110" dy="17">Folder = ExScreenshotsFolderPath</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="1110,2505 1235,2578 1110,2651 985,2578" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="1110" y="2573" class="decision-text">
+        <tspan x="1110" dy="0">TransactionItem is</tspan>
+        <tspan x="1110" dy="16">QueueItem?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1245" y="2522" width="200" height="120" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="1245" y="2522" width="200" height="26" rx="9" fill="#DC2626" fill-opacity="0.14" />
+      <text x="1264" y="2540" class="band-text" fill="#B91C1C">SYSTEM EXC</text>
+      <text x="1345" y="2567" class="box-text tiny">
+        <tspan x="1345" dy="0">SetTransactionStatus.xaml /</tspan>
+        <tspan x="1345" dy="14">Status = Failed /</tspan>
+        <tspan x="1345" dy="14">ErrorType = Application /</tspan>
+        <tspan x="1345" dy="14">Details = screenshot path</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="950" y="2715" width="320" height="96" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="950" y="2715" width="320" height="26" rx="9" fill="#DC2626" fill-opacity="0.14" />
+      <text x="969" y="2733" class="band-text" fill="#B91C1C">SYSTEM EXC</text>
+      <text x="1110" y="2774" class="box-text">ConsecutiveSystemExceptions += 1</text>
+    </g>
+
+    <g>
+      <polygon points="1110,2838 1235,2915 1110,2992 985,2915" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="1110" y="2909" class="decision-text small">
+        <tspan x="1110" dy="0">MaxRetryNumber &gt; 0?</tspan>
+        <tspan x="1110" dy="15">(retry enabled?)</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="685" y="2860" width="240" height="110" rx="9" fill="#E5E7EB" stroke="#6B7280" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="685" y="2860" width="240" height="26" rx="9" fill="#6B7280" fill-opacity="0.16" />
+      <text x="704" y="2878" class="band-text" fill="#475569">END / COUNT</text>
+      <text x="805" y="2916" class="box-text">
+        <tspan x="805" dy="0">No Framework Retry /</tspan>
+        <tspan x="805" dy="17">TransactionNumber += 1</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="1110,3025 1235,3102 1110,3179 985,3102" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="1110" y="3096" class="decision-text small">
+        <tspan x="1110" dy="0">RetryNumber &gt;=</tspan>
+        <tspan x="1110" dy="15">MaxRetryNumber?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="675" y="3045" width="250" height="115" rx="9" fill="#E5E7EB" stroke="#6B7280" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="675" y="3045" width="250" height="26" rx="9" fill="#6B7280" fill-opacity="0.16" />
+      <text x="694" y="3063" class="band-text" fill="#475569">END / COUNT</text>
+      <text x="800" y="3094" class="box-text small">
+        <tspan x="800" dy="0">Max Retries Exhausted /</tspan>
+        <tspan x="800" dy="15">RetryNumber = 0 /</tspan>
+        <tspan x="800" dy="15">TransactionNumber += 1</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1260" y="3045" width="250" height="115" rx="9" fill="#FDE68A" stroke="#D97706" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="1260" y="3045" width="250" height="26" rx="9" fill="#D97706" fill-opacity="0.16" />
+      <text x="1279" y="3063" class="band-text" fill="#B45309">LOCAL RETRY</text>
+      <text x="1385" y="3094" class="box-text small">
+        <tspan x="1385" dy="0">Local Retry Path /</tspan>
+        <tspan x="1385" dy="15">RetryNumber += 1 /</tspan>
+        <tspan x="1385" dy="15">TransactionNumber unchanged</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="950" y="3245" width="320" height="100" rx="9" fill="#E5E7EB" stroke="#6B7280" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="950" y="3245" width="320" height="26" rx="9" fill="#6B7280" fill-opacity="0.16" />
+      <text x="969" y="3263" class="band-text" fill="#475569">RESET APPS</text>
+      <text x="1110" y="3304" class="box-text">
+        <tspan x="1110" dy="0">CloseAllApplications.xaml /</tspan>
+        <tspan x="1110" dy="17">Fallback: KillAllProcesses.xaml</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1460" y="1648" width="200" height="56" rx="28" fill="#1E293B" filter="url(#shadow)" />
+      <text x="1560" y="1682" class="oval-text">End Process</text>
+    </g>
+
+    <g>
+      <rect x="1450" y="1765" width="220" height="100" rx="9" fill="#E5E7EB" stroke="#6B7280" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="1450" y="1765" width="220" height="26" rx="9" fill="#6B7280" fill-opacity="0.16" />
+      <text x="1469" y="1783" class="band-text" fill="#475569">END PROCESS</text>
+      <text x="1560" y="1824" class="box-text">
+        <tspan x="1560" dy="0">CloseAllApplications.xaml /</tspan>
+        <tspan x="1560" dy="17">Fallback: KillAllProcesses.xaml</tspan>
+      </text>
+    </g>
+
+    <g>
+      <polygon points="1560,1940 1685,2015 1560,2090 1435,2015" fill="#FFFBEB" stroke="#92400E" stroke-width="2.4" filter="url(#shadow)" />
+      <text x="1560" y="1993" class="decision-text tiny">
+        <tspan x="1560" dy="0">SystemException exists</tspan>
+        <tspan x="1560" dy="14">AND</tspan>
+        <tspan x="1560" dy="14">ShouldMarkJobAsFaulted</tspan>
+        <tspan x="1560" dy="14">= True?</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1700" y="1958" width="125" height="112" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4" filter="url(#shadow)" />
+      <rect x="1700" y="1958" width="125" height="26" rx="9" fill="#DC2626" fill-opacity="0.14" />
+      <text x="1719" y="1976" class="band-text" fill="#B91C1C">SYSTEM EXC</text>
+      <text x="1762.5" y="2010" class="box-text tiny">
+        <tspan x="1762.5" dy="0">Terminate</tspan>
+        <tspan x="1762.5" dy="14">Workflow /</tspan>
+        <tspan x="1762.5" dy="14">Mark Job as Faulted</tspan>
+      </text>
+    </g>
+
+    <g>
+      <rect x="1460" y="2205" width="200" height="56" rx="28" fill="#1E293B" filter="url(#shadow)" />
+      <text x="1560" y="2239" class="oval-text">FINISH</text>
+    </g>
+  </g>
+
+  <g id="labels">
+    <rect x="254" y="2088" width="150" height="26" rx="13" fill="#ECFDF5" stroke="#15803D" stroke-opacity="0.35" />
+    <text x="329" y="2105" class="path-label" fill="#15803D" text-anchor="middle">SUCCESS PATH</text>
+
+    <rect x="1186" y="2088" width="238" height="26" rx="13" fill="#FFFBEB" stroke="#B45309" stroke-opacity="0.35" />
+    <text x="1305" y="2105" class="path-label" fill="#B45309" text-anchor="middle">BUSINESS EXCEPTION PATH</text>
+
+    <text x="560" y="497" class="branch-label">YES</text>
+    <text x="748" y="624" class="branch-label">NO</text>
+    <text x="906" y="719" class="branch-label">YES</text>
+    <text x="749" y="827" class="branch-label">NO</text>
+    <text x="905" y="1114" class="branch-label">YES</text>
+    <text x="748" y="1222" class="branch-label">NO</text>
+    <text x="904" y="1509" class="branch-label">NO</text>
+    <text x="748" y="1616" class="branch-label">YES</text>
+    <text x="547" y="2188" class="branch-label">NO / Success</text>
+    <text x="888" y="2188" class="branch-label">YES</text>
+    <text x="1242" y="2188" class="branch-label">YES</text>
+    <text x="1122" y="2311" class="branch-label">NO</text>
+    <text x="1252" y="2570" class="branch-label">YES</text>
+    <text x="1122" y="2680" class="branch-label">NO</text>
+    <text x="946" y="2908" class="branch-label">NO</text>
+    <text x="1122" y="3010" class="branch-label">YES</text>
+    <text x="946" y="3095" class="branch-label">YES</text>
+    <text x="1246" y="3095" class="branch-label">NO</text>
+    <text x="1693" y="2006" class="branch-label">YES</text>
+    <text x="1571" y="2114" class="branch-label">NO</text>
+
+    <rect x="1001" y="692" width="106" height="24" rx="12" class="note-box" fill="#FFF7ED" stroke="#92400E" />
+    <text x="1054" y="708" class="note-text" fill="#92400E">Throw error</text>
+
+    <rect x="1005" y="1258" width="246" height="24" rx="12" class="note-box" fill="#F0FDF4" stroke="#16A34A" />
+    <text x="1128" y="1274" class="note-text" fill="#15803D">Log fatal, TransactionItem = Nothing</text>
+
+    <rect x="1022" y="1482" width="112" height="24" rx="12" class="note-box" fill="#FFF7ED" stroke="#92400E" />
+    <text x="1078" y="1498" class="note-text" fill="#92400E">Queue empty</text>
+
+    <rect x="68" y="1688" width="132" height="28" rx="14" class="note-box" fill="#ECFDF5" stroke="#15803D" />
+    <text x="134" y="1706" class="note-text" fill="#15803D">Back to GTD</text>
+
+    <rect x="1280" y="1688" width="132" height="28" rx="14" class="note-box" fill="#FFFBEB" stroke="#B45309" />
+    <text x="1346" y="1706" class="note-text" fill="#B45309">Back to GTD</text>
+
+    <rect x="822" y="3388" width="318" height="30" rx="15" class="note-box" fill="#EFF6FF" stroke="#2563EB" />
+    <text x="981" y="3407" class="note-text" fill="#2563EB">Return to INIT (re-initialize + retry)</text>
+
+    <circle cx="1560" cy="620" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text x="1578" y="624" class="arrival-label">1. First run exception</text>
+
+    <circle cx="1560" cy="725" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text x="1578" y="729" class="arrival-label">2. MaxConsecutive SE exceeded</text>
+
+    <circle cx="1560" cy="905" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text x="1578" y="909" class="arrival-label">3. InitAllApplications exception</text>
+
+    <circle cx="1560" cy="1120" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text x="1578" y="1124" class="arrival-label">4. Stop signal received</text>
+
+    <circle cx="1560" cy="1304" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text x="1578" y="1308" class="arrival-label">5. GetTransactionData failed</text>
+
+    <circle cx="1560" cy="1515" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2" />
+    <text x="1578" y="1519" class="arrival-label">6. No more TransactionItems</text>
+  </g>
+
+  <g id="legend">
+    <rect x="60" y="3340" width="620" height="280" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" filter="url(#shadow)" />
+    <rect x="60" y="3340" width="620" height="34" rx="14" fill="#E2E8F0" fill-opacity="0.9" />
+    <text x="88" y="3362" class="legend-title">LEGEND</text>
+
+    <rect x="86" y="3398" width="28" height="18" rx="5" fill="#C8DCFF" stroke="#2563EB" stroke-width="2" />
+    <text x="126" y="3412" class="legend-label">Initialization</text>
+
+    <rect x="86" y="3442" width="28" height="18" rx="5" fill="#C8F5DC" stroke="#16A34A" stroke-width="2" />
+    <text x="126" y="3456" class="legend-label">Get Transaction Data</text>
+
+    <rect x="86" y="3486" width="28" height="18" rx="5" fill="#FFD5D5" stroke="#DC2626" stroke-width="2" />
+    <text x="126" y="3500" class="legend-label">Process Transaction</text>
+
+    <rect x="86" y="3530" width="28" height="18" rx="5" fill="#BBFAD4" stroke="#15803D" stroke-width="2" />
+    <text x="126" y="3544" class="legend-label">Success Path</text>
+
+    <rect x="320" y="3398" width="28" height="18" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
+    <text x="360" y="3412" class="legend-label">Business Exception</text>
+
+    <rect x="320" y="3442" width="28" height="18" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+    <text x="360" y="3456" class="legend-label">System Exception</text>
+
+    <rect x="320" y="3486" width="28" height="18" rx="5" fill="#E5E7EB" stroke="#6B7280" stroke-width="2" />
+    <text x="360" y="3500" class="legend-label">End Process</text>
+
+    <polygon points="334,3530 348,3517 362,3530 348,3543" fill="#FFFBEB" stroke="#92400E" stroke-width="2" />
+    <text x="382" y="3538" class="legend-label">Decision</text>
+
+    <rect x="520" y="3398" width="28" height="18" rx="5" fill="#FDE68A" stroke="#D97706" stroke-width="2" />
+    <text x="560" y="3412" class="legend-label">Local Retry</text>
+  </g>
+</svg>
